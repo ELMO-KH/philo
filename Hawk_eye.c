@@ -80,7 +80,7 @@ static int	philosopher_meals_checker(t_data *data)
 		pthread_mutex_lock(&data->meals_eaten_mutex);
 		meals_eaten = data->philos[i].meals_eaten;
 		pthread_mutex_unlock(&data->meals_eaten_mutex);
-		if (meals_eaten == data->must_eat)
+		if (meals_eaten >= data->must_eat)
 		{
 			pthread_mutex_lock(&data->meals_counter_mutex);
 			count++;
