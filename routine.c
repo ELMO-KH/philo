@@ -49,16 +49,10 @@ static void	philo_eat(t_philo *philo)
 	if (philo->data->number_of_philo == 1)
 	{
 		pthread_mutex_lock(philo->left_fork);
-		ft_usleep(philo, philo->data->time_to_die);
-		pthread_mutex_lock(&philo->data->is_dead_mutex);
-		philo->data->is_dead = 1;
-		pthread_mutex_unlock(&philo->data->is_dead_mutex);
+		print_action(philo, "has taken a fork");
+		while (!death_checker(philo))
+			usleep(1000);
 		pthread_mutex_unlock(philo->left_fork);
-		pthread_mutex_lock(&philo->data->print_mutex);
-		printf("%ld %d is dead\n", get_time_ms()
-			- philo->data->start_time,
-			philo->data->philos[0].id);
-		pthread_mutex_unlock(&philo->data->print_mutex);
 	}
 	else
 	{
